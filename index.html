@@ -1,64 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>🎄 Family Secret Santa Wishlist 🎁</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎄 Family Secret Santa 🎁</title>
 
 <style>
 body{
     font-family: Arial, sans-serif;
-    background:#f5fff5;
-    margin:0;
-    padding:20px;
-}
-
-h1{
-    text-align:center;
-    color:#c62828;
+    background: #f4fff4;
+    margin: 0;
+    padding: 20px;
 }
 
 .container{
-    max-width:900px;
-    margin:auto;
-}
-
-.form-box{
-    background:white;
-    padding:20px;
-    border-radius:15px;
-    box-shadow:0 2px 8px rgba(0,0,0,.1);
-    margin-bottom:30px;
-}
-
-input, textarea{
-    width:100%;
-    padding:10px;
-    margin-top:5px;
-    margin-bottom:15px;
-    border:1px solid #ccc;
-    border-radius:8px;
-}
-
-button{
-    background:#2e7d32;
-    color:white;
-    border:none;
-    padding:12px 20px;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:16px;
-}
-
-button:hover{
-    background:#1b5e20;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
 }
 
 .card{
-    background:white;
-    margin-bottom:15px;
-    padding:15px;
-    border-radius:12px;
-    box-shadow:0 2px 6px rgba(0,0,0,.1);
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    color: #c62828;
+}
+
+.button{
+    display: inline-block;
+    text-decoration: none;
+    background: #2e7d32;
+    color: white;
+    padding: 15px 25px;
+    margin: 10px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.button:hover{
+    background: #1b5e20;
+}
+
+.note{
+    margin-top: 20px;
+    color: #666;
 }
 </style>
 </head>
@@ -67,86 +57,37 @@ button:hover{
 
 <div class="container">
 
-<h1>🎄 Family Secret Santa Wishlist </h1>
-
-<div class="form-box">
-<h2>Add Your Information</h2>
-
-<input id="name" placeholder="Your Name">
-
-<input id="shirt" placeholder="Shirt Size">
-
-<input id="pants" placeholder="Pants Size">
-
-<input id="shoes" placeholder="Shoe Size">
-
-<input id="brands" placeholder="Favorite Brands">
-
-<textarea id="wishlist"
-placeholder="Gift ideas or things you'd love"></textarea>
-
-<button onclick="savePerson()">Save</button>
-</div>
-
-<h2>🎁 Family Gift List</h2>
-
-<div id="people"></div>
-
-</div>
-
-<script>
-
-let people = JSON.parse(localStorage.getItem("santaPeople")) || [];
-
-function savePerson(){
-
-let person = {
-name: document.getElementById("name").value,
-shirt: document.getElementById("shirt").value,
-pants: document.getElementById("pants").value,
-shoes: document.getElementById("shoes").value,
-brands: document.getElementById("brands").value,
-wishlist: document.getElementById("wishlist").value
-};
-
-people.push(person);
-
-localStorage.setItem(
-"santaPeople",
-JSON.stringify(people)
-);
-
-displayPeople();
-
-document.querySelectorAll("input, textarea")
-.forEach(el=>el.value="");
-}
-
-function displayPeople(){
-
-let area = document.getElementById("people");
-
-area.innerHTML="";
-
-people.forEach(p=>{
-
-area.innerHTML += `
 <div class="card">
-<h3>${p.name}</h3>
-<p>👕 Shirt Size: ${p.shirt}</p>
-<p>👖 Pants Size: ${p.pants}</p>
-<p>👟 Shoe Size: ${p.shoes}</p>
-<p>🏷️ Favorite Brands: ${p.brands}</p>
-<p>🎁 Wishlist: ${p.wishlist}</p>
+
+<h1>🎄 Family Secret Santa 🎁</h1>
+
+<p>
+Welcome everyone!
+</p>
+
+<p>
+Please fill out your sizes, favorite brands, snacks, and wishlist so your Secret Santa has great gift ideas.
+</p>
+
+<a class="button"
+href="PASTE_FORM_LINK_HERE"
+target="_blank">
+🎅 Add My Information
+</a>
+
+<a class="button"
+href="PASTE_SHEET_LINK_HERE"
+target="_blank">
+🎁 View Family Gift List
+</a>
+
+<p class="note">
+Please only edit your own information.
+</p>
+
 </div>
-`;
 
-});
-}
-
-displayPeople();
-
-</script>
+</div>
 
 </body>
 </html>
